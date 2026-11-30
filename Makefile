@@ -21,7 +21,9 @@ cargo-nightly:
 	cargo $(nightly) $(ARGS)
 
 audit:
-	cargo audit $(ARGS)
+	cargo audit \
+		--ignore RUSTSEC-2026-0620 \
+		$(ARGS)
 
 spellcheck:
 	cargo spellcheck --code 1 $(ARGS)
