@@ -23,7 +23,7 @@ pinocchio = { version = "0.12", default-features = false }
 solana-program-log = "1.2"
 
 [dev-dependencies]
-mollusk-svm = "0.17"
+mollusk-svm = "0.18"
 solana-account = "5.0.0"
 solana-instruction = "4.0.0"
 solana-instruction-error = "3.0.0"
