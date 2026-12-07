@@ -1188,9 +1188,9 @@ checksum = "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
 
 [[package]]
 name = "mollusk-svm"
-version = "0.18.0"
+version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc31b42d52b4d4a107cae86b1aa43c4d3da118cbf046a94bf1a03814f0fd5bf4"
+checksum = "7a840f394f0cbfcb43830bae94eeb6fc261c3b194520f47657a888ac1f767eec"
 dependencies = [
  "bincode",
  "mollusk-svm-error",
