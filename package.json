@@ -4,7 +4,7 @@
         "@codama/renderers-js": "^2.9.1",
         "@codama/renderers-rust": "^3.2.1",
         "codama": "^1.11.1",
-        "typescript": "^7.0.2"
+        "typescript": "^7.1.2"
     },
     "engines": {
         "node": ">=v20.0.0"
