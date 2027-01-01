@@ -14,6 +14,10 @@ function memoInstruction(programAddress: Address, memo: string): Instruction {
     return { programAddress, data: getUtf8Encoder().encode(memo) };
 }
 
+function rawMemoInstruction(data: Uint8Array): Instruction {
+    return { programAddress: MEMO_PROGRAM_ADDRESS, data };
+}
+
 describe('getMemosFromInstructions', () => {
     it('extracts memos emitted by every supported program version', () => {
         const instructions = [
@@ -83,6 +87,23 @@ describe('getMemosFromInstructions', () => {
         expect(getMemosFromInstructions(instructions)).toEqual([
             { memo: '', bytes: new Uint8Array(), programAddress: MEMO_PROGRAM_ADDRESS, index: 0 },
         ]);
+    });
+
+    it('preserves null characters instead of stripping them', () => {
+        const instructions = [rawMemoInstruction(new Uint8Array([0x61, 0x00, 0x62]))];
+
+        expect(getMemosFromInstructions(instructions)[0]?.memo).toBe('a\u0000b');
+    });
+
+    it('preserves a leading byte order mark instead of stripping it', () => {
+        const instructions = [rawMemoInstruction(new Uint8Array([0xef, 0xbb, 0xbf, 0x61]))];
+
+        expect(getMemosFromInstructions(instructions)[0]?.memo).toBe('\ufeffa');
+    });
+
+    it('throws on invalid UTF-8 instead of substituting the replacement character', () => {
+        expect(() => getMemosFromInstructions([rawMemoInstruction(new Uint8Array([0xff]))])).toThrow();
+        expect(() => getMemosFromInstructions([rawMemoInstruction(new Uint8Array([0xc3, 0x28]))])).toThrow();
     });
 
     it('returns an empty array when there are no memo instructions', () => {

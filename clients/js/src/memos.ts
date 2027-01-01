@@ -25,7 +25,9 @@ export type ExtractedMemo = {
  * all of them, so consumers do not need to know about the individual program
  * addresses. Matching instructions are decoded as UTF-8, matching the program's own
  * contract; the original ordering is preserved and each result carries the source
- * program address and instruction index.
+ * program address and instruction index. Decoding is lossless: null characters and a
+ * leading byte order mark are preserved, and invalid UTF-8 throws instead of being
+ * replaced with the replacement character.
  *
  * @example
  * ```ts
@@ -36,7 +38,7 @@ export type ExtractedMemo = {
  * ```
  */
 export function getMemosFromInstructions(instructions: readonly Instruction[]): ExtractedMemo[] {
-    const decoder = getUtf8Decoder();
+    const decoder = getUtf8Decoder({ fatal: true, ignoreBOM: true, removeNullCharacters: false });
     const memos: ExtractedMemo[] = [];
 
     const supportedAddresses: readonly Address[] = SUPPORTED_MEMO_PROGRAM_ADDRESSES;
